@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101426" />
+  <title>WeatherNow — Weather Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="WeatherNow home">
+        <span class="brand-icon">☀</span><span>Weather<span class="brand-light">Now</span></span>
+      </a>
+      <div class="side-label">MENU</div>
+      <a class="side-link active" href="#overview"><span>◫</span> Overview</a>
+      <a class="side-link" href="#forecast"><span>▦</span> 5-Day Forecast</a>
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <div class="mini-sun">☀️</div>
+          <p>Make the most of<br>every sunny day.</p>
+          <span>Weather made simple.</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button"><span id="themeIcon">☾</span> <span id="themeText">Light mode</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL WEATHER</p>
+          <h1>Weather overview</h1>
+        </div>
+        <form class="search-form" id="searchForm">
+          <span class="search-icon">⌕</span>
+          <input id="cityInput" type="search" placeholder="Search a city..." autocomplete="off" aria-label="Search city" />
+          <button type="submit">Search</button>
+        </form>
+      </header>
+
+      <div class="status-line">
+        <span class="live-dot"></span><span id="updatedText">Getting your weather ready...</span>
+        <span class="unit-note">Temperature in °C</span>
+      </div>
+
+      <section class="hero-card">
+        <div class="hero-info">
+          <div class="location-row"><span class="pin">⌖</span><span id="cityName">Bhopal, India</span></div>
+          <p class="date-text" id="currentDate">Loading date...</p>
+          <div class="temperature-row">
+            <span class="temperature" id="temperature">--°</span>
+            <div class="condition-block"><span class="condition-icon" id="weatherIcon">☀️</span><span id="condition">Loading...</span></div>
+          </div>
+          <p class="feels-like" id="feelsLike">Feels like --°C</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-glow"></div><div class="sun-disc"></div>
+          <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">·</div>
+        </div>
+        <div class="hero-footer">
+          <span>☀ <b id="sunrise">--:--</b><small>Sunrise</small></span>
+          <span>☾ <b id="sunset">--:--</b><small>Sunset</small></span>
+          <span>↗ <b id="highLow">--° / --°</b><small>High / Low</small></span>
+        </div>
+      </section>
+
+      <section class="details-section">
+        <div class="section-heading"><div><p class="eyebrow">AT A GLANCE</p><h2>Today's highlights</h2></div></div>
+        <div class="metrics-grid">
+          <article class="metric-card"><div class="metric-top"><span>Humidity</span><span class="metric-icon">💧</span></div><strong id="humidity">--%</strong><div class="metric-caption">Air moisture</div><div class="meter"><i id="humidityBar"></i></div></article>
+          <article class="metric-card"><div class="metric-top"><span>Wind speed</span><span class="metric-icon">🌬️</span></div><strong id="wind">-- <small>km/h</small></strong><div class="metric-caption">Current wind</div><div class="metric-caption subtle">Measured near you</div></article>
+          <article class="metric-card"><div class="metric-top"><span>UV index</span><span class="metric-icon">🕶️</span></div><strong id="uv">--</strong><div class="metric-caption" id="uvLabel">UV level</div><div class="metric-caption subtle">Protect your skin</div></article>
+          <article class="metric-card"><div class="metric-top"><span>Visibility</span><span class="metric-icon">👁️</span></div><strong id="visibility">-- <small>km</small></strong><div class="metric-caption">Viewing distance</div><div class="metric-caption subtle">Local conditions</div></article>
+        </div>
+      </section>
+
+      <section class="forecast-section" id="forecast">
+        <div class="section-heading"><div><p class="eyebrow">THE WEEK AHEAD</p><h2>5-day forecast</h2></div><span class="forecast-tag">Next 5 days</span></div>
+        <div class="forecast-grid" id="forecastGrid">
+          <div class="forecast-loading">Loading forecast...</div>
+        </div>
+      </section>
+
+      <footer>WeatherNow <span>•</span> Weather data by Open-Meteo</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
