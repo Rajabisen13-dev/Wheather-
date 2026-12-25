@@ -1,0 +1,284 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #6c4ce4;
+    font-size: 30px;
+}
+
+header p {
+    color: #777;
+    margin-top: 5px;
+}
+
+#themeBtn {
+    padding: 10px 14px;
+    border: none;
+    background: #eeeaff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #f4f1ff;
+    padding: 18px 10px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.stat-card h2 {
+    color: #6c4ce4;
+    font-size: 25px;
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+#taskInput:focus {
+    border-color: #8064e8;
+}
+
+#addBtn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #7655e8;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#addBtn:hover {
+    background: #5736c5;
+    transform: translateY(-2px);
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.filter {
+    border: none;
+    background: #eee;
+    padding: 9px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter.active {
+    background: #7655e8;
+    color: white;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8f7fc;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    animation: appear 0.3s ease;
+}
+
+.task input {
+    width: 18px;
+    height: 18px;
+    accent-color: #7655e8;
+    cursor: pointer;
+}
+
+.task span {
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: #333;
+}
+
+.task.completed span {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.delete-btn {
+    background: #ffe5e5;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #ffcccc;
+}
+
+#emptyMessage {
+    text-align: center;
+    color: #999;
+    padding: 25px 5px;
+}
+
+footer {
+    text-align: center;
+    color: #aaa;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* DARK MODE */
+
+body.dark {
+    background: linear-gradient(135deg, #080b18, #202044);
+}
+
+body.dark .container {
+    background: #18182b;
+}
+
+body.dark header p,
+body.dark .stat-card p {
+    color: #aaa;
+}
+
+body.dark .stat-card,
+body.dark .task {
+    background: #25253c;
+}
+
+body.dark .task span {
+    color: #eee;
+}
+
+body.dark .task.completed span {
+    color: #777;
+}
+
+body.dark #taskInput {
+    background: #25253c;
+    border-color: #393954;
+    color: white;
+}
+
+body.dark .filter {
+    background: #303047;
+    color: white;
+}
+
+body.dark .filter.active {
+    background: #7655e8;
+}
+
+body.dark #themeBtn {
+    background: #303047;
+}
+
+body.dark #emptyMessage {
+    color: #aaa;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    #addBtn {
+        padding: 13px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 14px 5px;
+    }
+
+    .filters {
+        gap: 6px;
+    }
+
+    .filter {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+}
